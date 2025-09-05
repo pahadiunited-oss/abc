@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberCloak - Advanced Image Encryption & Steganography Suite</title>
+    <meta name="description" content="Professional image encryption and steganography platform. Hide encrypted data in images with military-grade security.">
+    
+    <!-- Preload critical resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="static/css/styles.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='%232563eb'/></svg>">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-logo">
+                <div class="logo-circle">
+                    <div class="logo-inner"></div>
+                </div>
+            </div>
+            <h1 class="loading-text">CyberCloak</h1>
+            <div class="loading-progress">
+                <div class="loading-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <nav class="nav container">
+            <div class="nav-brand">
+                <div class="logo">
+                    <div class="logo-circle">
+                        <span class="logo-icon">🔒</span>
+                    </div>
+                    <span class="logo-text">CyberCloak</span>
+                </div>
+            </div>
+            
+            <div class="nav-menu" id="navMenu">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="#home" class="nav-link active">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#encrypt" class="nav-link">Encrypt</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#decrypt" class="nav-link">Decrypt</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#features" class="nav-link">Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#contact" class="nav-link">Contact</a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <span class="theme-icon sun">☀️</span>
+                    <span class="theme-icon moon">🌙</span>
+                </button>
+                <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <h1 class="hero-title">
+                            Secure Image Encryption
+                            <span class="gradient-text">& Steganography</span>
+                        </h1>
+                        <p class="hero-description">
+                            Hide encrypted data inside images using advanced steganography techniques. 
+                            Military-grade AES-256 encryption ensures your secrets stay hidden in plain sight.
+                        </p>
+                        <div class="hero-stats">
+                            <div class="stat">
+                                <span class="stat-number">256-bit</span>
+                                <span class="stat-label">AES Encryption</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">LSB</span>
+                                <span class="stat-label">Steganography</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">100%</span>
+                                <span class="stat-label">Invisible</span>
+                            </div>
+                        </div>
+                        <div class="hero-actions">
+                            <button class="btn btn-primary" onclick="scrollToSection('encrypt')">
+                                <span>Start Encrypting</span>
+                            </button>
+                            <button class="btn btn-secondary" onclick="scrollToSection('features')">
+                                <span>Learn More</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="hero-visual">
+                        <div class="demo-card">
+                            <div class="demo-header">
+                                <div class="demo-dots">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </div>
+                                <span class="demo-title">Live Demo</span>
+                            </div>
+                            <div class="demo-content">
+                                <div class="image-preview">
+                                    <div class="image-placeholder">
+                                        <span class="upload-icon">📁</span>
+                                        <span>Original Image</span>
+                                    </div>
+                                    <div class="arrow">→</div>
+                                    <div class="image-placeholder encrypted">
+                                        <span class="upload-icon">🔐</span>
+                                        <span>Encrypted Image</span>
+                                    </div>
+                                </div>
+                                <div class="demo-controls">
+                                    <input type="text" placeholder="Secret message..." readonly value="Top secret data hidden!">
+                                    <button class="demo-btn">Process</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Encryption Section -->
+        <section class="encryption-section" id="encrypt">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Encrypt & Hide Data</h2>
+                    <p class="section-subtitle">
+                        Upload an image and secret message to create an encrypted steganographic image
+                    </p>
+                </div>
+                
+                <div class="encryption-form">
+                    <form id="encryptForm" enctype="multipart/form-data">
+                        <div class="form-grid">
+                            <div class="upload-section">
+                                <h3>Upload Cover Image</h3>
+                                <div class="file-upload" id="imageUpload">
+                                    <input type="file" id="inputImage" name="input_image" accept="image/*" required>
+                                    <div class="upload-placeholder">
+                                        <span class="upload-icon">📸</span>
+                                        <span class="upload-text">Click or drag image here</span>
+                                        <span class="upload-hint">Supports: JPG, PNG, GIF, BMP (Max 16MB)</span>
+                                    </div>
+                                    <div class="image-preview" id="imagePreview" style="display: none;">
+                                        <img id="previewImg" alt="Preview">
+                                        <button type="button" class="remove-image" onclick="removeImage()">×</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="message-section">
+                                <h3>Secret Message</h3>
+                                <textarea id="secretMessage" name="message" placeholder="Enter your secret message here..." required rows="6"></textarea>
+                                <div class="character-count">
+                                    <span id="charCount">0</span> characters
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="security-options">
+                            <h3>Security Options</h3>
+                            <div class="options-grid">
+                                <div class="form-group">
+                                    <label for="password">Encryption Password (Optional)</label>
+                                    <input type="password" id="password" name="password" placeholder="Enter password for extra security">
+                                    <small>Leave empty to hide message without encryption</small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="compressionLevel">Compression Level</label>
+                                    <select id="compressionLevel" name="compression_level">
+                                        <option value="0">None (Highest Quality)</option>
+                                        <option value="3" selected>Low</option>
+                                        <option value="6">Medium</option>
+                                        <option value="9">High (Smallest Size)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary btn-large">
+                                <span id="encryptBtnText">🔐 Encrypt & Hide Message</span>
+                                <div class="loading-spinner" id="encryptSpinner" style="display: none;"></div>
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <div class="result-section" id="encryptResult" style="display: none;">
+                        <h3>✅ Encryption Complete!</h3>
+                        <div class="result-content">
+                            <div class="result-images">
+                                <div class="result-image">
+                                    <h4>Original Image</h4>
+                                    <img id="originalImg" alt="Original">
+                                </div>
+                                <div class="result-image">
+                                    <h4>Encrypted Image</h4>
+                                    <img id="encryptedImg" alt="Encrypted">
+                                </div>
+                            </div>
+                            <div class="result-info">
+                                <div class="info-item">
+                                    <span class="info-label">Message Length:</span>
+                                    <span class="info-value" id="messageLength">0 characters</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Encryption:</span>
+                                    <span class="info-value" id="encryptionStatus">None</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Capacity Used:</span>
+                                    <span class="info-value" id="capacityUsed">0%</span>
+                                </div>
+                            </div>
+                            <div class="result-actions">
+                                <button class="btn btn-success" id="downloadBtn">
+                                    <span>📥 Download Encrypted Image</span>
+                                </button>
+                                <button class="btn btn-secondary" onclick="resetForm()">
+                                    <span>🔄 Process Another</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Decryption Section -->
+        <section class="decryption-section" id="decrypt">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Extract & Decrypt Data</h2>
+                    <p class="section-subtitle">
+                        Upload an encrypted image to extract hidden messages
+                    </p>
+                </div>
+                
+                <div class="decryption-form">
+                    <form id="decryptForm" enctype="multipart/form-data">
+                        <div class="form-grid">
+                            <div class="upload-section">
+                                <h3>Upload Encrypted Image</h3>
+                                <div class="file-upload" id="decryptImageUpload">
+                                    <input type="file" id="decryptImage" name="encrypted_image" accept="image/*" required>
+                                    <div class="upload-placeholder">
+                                        <span class="upload-icon">🔍</span>
+                                        <span class="upload-text">Click or drag encrypted image here</span>
+                                        <span class="upload-hint">Image with hidden data</span>
+                                    </div>
+                                    <div class="image-preview" id="decryptImagePreview" style="display: none;">
+                                        <img id="decryptPreviewImg" alt="Preview">
+                                        <button type="button" class="remove-image" onclick="removeDecryptImage()">×</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="password-section">
+                                <h3>Decryption Password</h3>
+                                <input type="password" id="decryptPassword" name="decrypt_password" placeholder="Enter password if message was encrypted">
+                                <small>Leave empty if no password was used</small>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary btn-large">
+                                <span id="decryptBtnText">🔓 Extract Hidden Message</span>
+                                <div class="loading-spinner" id="decryptSpinner" style="display: none;"></div>
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <div class="result-section" id="decryptResult" style="display: none;">
+                        <h3>✅ Message Extracted!</h3>
+                        <div class="result-content">
+                            <div class="extracted-message">
+                                <h4>Hidden Message:</h4>
+                                <div class="message-display" id="extractedMessage"></div>
+                                <button class="btn btn-secondary btn-small" onclick="copyMessage()">
+                                    📋 Copy Message
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section" id="features">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Advanced Features</h2>
+                    <p class="section-subtitle">
+                        Professional-grade steganography with military-level security
+                    </p>
+                </div>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🔐</div>
+                        <h3>AES-256 Encryption</h3>
+                        <p>Military-grade encryption using Advanced Encryption Standard with 256-bit keys for maximum security.</p>
+                        <ul class="feature-list">
+                            <li>PBKDF2 key derivation</li>
+                            <li>100,000 iterations</li>
+                            <li>SHA-256 hashing</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">👁️‍🗨️</div>
+                        <h3>LSB Steganography</h3>
+                        <p>Least Significant Bit technique hides data in image pixels without visible distortion or quality loss.</p>
+                        <ul class="feature-list">
+                            <li>Invisible to naked eye</li>
+                            <li>Preserves image quality</li>
+                            <li>Maximum capacity usage</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">🛡️</div>
+                        <h3>Security Analysis</h3>
+                        <p>Built-in security analysis tools detect tampering and provide steganographic statistics.</p>
+                        <ul class="feature-list">
+                            <li>Tampering detection</li>
+                            <li>Capacity analysis</li>
+                            <li>Quality metrics</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h3>Fast Processing</h3>
+                        <p>Optimized algorithms ensure quick processing even for large images and long messages.</p>
+                        <ul class="feature-list">
+                            <li>Real-time processing</li>
+                            <li>Progress tracking</li>
+                            <li>Batch operations</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">🎨</div>
+                        <h3>Format Support</h3>
+                        <p>Supports multiple image formats with automatic conversion and optimization.</p>
+                        <ul class="feature-list">
+                            <li>JPEG, PNG, GIF, BMP</li>
+                            <li>Auto-conversion</li>
+                            <li>Quality preservation</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">🔒</div>
+                        <h3>Privacy First</h3>
+                        <p>All processing happens locally. No data is stored on servers or transmitted to third parties.</p>
+                        <ul class="feature-list">
+                            <li>Local processing</li>
+                            <li>No data storage</li>
+                            <li>Complete privacy</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact-section" id="contact">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Get In Touch</h2>
+                    <p class="section-subtitle">
+                        Questions about CyberCloak? Need enterprise solutions? Contact us.
+                    </p>
+                </div>
+                
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <div class="contact-card">
+                            <h3>Developer Contact</h3>
+                            <div class="contact-item">
+                                <div class="contact-icon">👨‍💻</div>
+                                <div class="contact-details">
+                                    <h4>Rahul Pokhriyal</h4>
+                                    <p>Lead Developer & Security Engineer</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon">📧</div>
+                                <div class="contact-details">
+                                    <h4>Email</h4>
+                                    <p><a href="mailto:rahulkumarpokhriyal1029@gmail.com">rahulkumarpokhriyal1029@gmail.com</a></p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon">📱</div>
+                                <div class="contact-details">
+                                    <h4>Phone</h4>
+                                    <p><a href="tel:+918920405371">+91 8920405371</a></p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon">🌐</div>
+                                <div class="contact-details">
+                                    <h4>Location</h4>
+                                    <p>India</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-card">
+                            <h3>Technical Support</h3>
+                            <p>For technical issues, feature requests, or enterprise solutions, feel free to reach out.</p>
+                            <div class="support-topics">
+                                <span class="topic">Encryption Issues</span>
+                                <span class="topic">Custom Solutions</span>
+                                <span class="topic">API Integration</span>
+                                <span class="topic">Security Consulting</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-group">
+                            <label for="contactName">Name</label>
+                            <input type="text" id="contactName" name="name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contactEmail">Email</label>
+                            <input type="email" id="contactEmail" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contactSubject">Subject</label>
+                            <select id="contactSubject" name="subject" required>
+                                <option value="">Select a topic</option>
+                                <option value="general">General Inquiry</option>
+                                <option value="technical">Technical Support</option>
+                                <option value="enterprise">Enterprise Solutions</option>
+                                <option value="security">Security Consultation</option>
+                                <option value="feature">Feature Request</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contactMessage">Message</label>
+                            <textarea id="contactMessage" name="message" rows="5" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-large">
+                            <span>Send Message</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <div class="logo">
+                            <div class="logo-circle">
+                                <span class="logo-icon">🔒</span>
+                            </div>
+                            <span class="logo-text">CyberCloak</span>
+                        </div>
+                    </div>
+                    <p>Advanced image encryption and steganography suite. Secure your data with military-grade encryption hidden in plain sight.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Features</h4>
+                    <ul class="footer-links">
+                        <li><a href="#encrypt">Image Encryption</a></li>
+                        <li><a href="#decrypt">Message Extraction</a></li>
+                        <li><a href="#features">Security Features</a></li>
+                        <li><a href="#contact">Technical Support</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Developer</h4>
+                    <ul class="footer-links">
+                        <li>Rahul Pokhriyal</li>
+                        <li><a href="mailto:rahulkumarpokhriyal1029@gmail.com">Email Support</a></li>
+                        <li><a href="tel:+918920405371">Phone: +91 8920405371</a></li>
+                        <li>Security Engineer</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Security</h4>
+                    <ul class="footer-links">
+                        <li>AES-256 Encryption</li>
+                        <li>LSB Steganography</li>
+                        <li>Local Processing</li>
+                        <li>Zero Data Storage</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    <p>&copy; 2024 CyberCloak by Rahul Pokhriyal. Advanced encryption technology.</p>
+                </div>
+                <div class="footer-legal">
+                    <span>Made with 🔒 for privacy</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="static/js/script.js"></script>
+</body>
+</html>
